@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ucapan Ulang Tahun untuk Kekasih</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Confetti untuk efek meriah (opsional) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Selamat Ulang Tahun, Kekasih Hatiku!</h1>
+    <p>Ucapan penuh cinta dalam bahasa Indonesia + sedikit bahasa Inggris.</p>
+    <div class="theme-toggle" aria-label="Ganti tema" title="Ganti tema">
+      <button id="themeBtn" class="pill">Tema: Terang</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Kisah Kita -->
+    <section id="kisah" class="card">
+      <h2>Kisah Kita</h2>
+      <p>Berbagi momen spesial kita—foto favorit, video singkat, dan kata-kata hangat.</p>
+      <div class="carousel" aria-label="Kumpulan momen">
+        <img src="assets/foto1.jpg" alt="Momen 1" onerror="this.style.display='none'"/>
+        <img src="assets/foto2.jpg" alt="Momen 2" onerror="this.style.display='none'"/>
+        <img src="assets/foto3.jpg" alt="Momen 3" onerror="this.style.display='none'"/>
+        <img src="assets/foto4.jpg" alt="Momen 4" onerror="this.style.display='none'"/>
+        <img src="assets/foto5.jpg" alt="Momen 5" onerror="this.style.display='none'"/>
+        <img src="assets/foto6.jpg" alt="Momen 6" onerror="this.style.display='none'"/>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section id="countdown" class="card">
+      <h2>Hitung Mundur ke Hari Bahagia</h2>
+      <div class="countdown-display" aria-live="polite" id="countdownDisplay">
+        <span id="days">--</span> hari
+        <span> </span>
+        <span id="hours">--</span> jam
+        <span> </span>
+        <span id="minutes">--</span> menit
+        <span> </span>
+        <span id="seconds">--</span> detik
+      </div>
+      <p class="note">Tanggal ulang tahun: <strong>24 November</strong> setiap tahun</p>
+      <p class="hint">Countdown akan menyesuaikan setiap tahun secara otomatis.</p>
+    </section>
+
+    <!-- Tombol Buka Ucapan (Promo: hanya buka 24 November) -->
+    <section id="ucapan" class="card">
+      <h2>Isi Ucapan</h2>
+      <p>Isi ucapan romantis menggunakan bahasa Indonesia utama dengan sedikit bahasa Inggris. Konten ini hanya bisa dibuka pada tanggal 24 November setiap tahun.</p>
+      <div class="cta-area">
+        <button id="revealBtn" class="primary">Buka Ucapan</button>
+      </div>
+      <div id="ucapanKonten" class="ucapan" aria-live="polite" style="display:none;">
+        <!-- Konten ucapan akan diisi di script.js -->
+      </div>
+    </section>
+
+    <!-- Pesan interaktif -->
+    <section id="pesan" class="card">
+      <h2>Kirim Pesan untuknya</h2>
+      <p>Tuliskan pesan manis mu. Pesan akan disimpan secara lokal di perangkatmu.</p>
+      <textarea id="msg" placeholder="Tulis pesan romantis, lucu, atau menginspirasi ..." rows="5"></textarea>
+      <div class="form-actions">
+        <button id="sendBtn" class="primary">Kirim Pesan</button>
+        <button id="clearBtn" class="secondary" title="Hapus semua pesan lokal">Hapus Pesan Lokal</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+      <div id="previewList" class="preview-list" aria-label="Pesan tersimpan"></div>
+    </section>
+
+    <!-- Kuis singkat -->
+    <section id="kuis" class="card">
+      <h2>Kuis Cinta Singkat</h2>
+      <p>Seberapa baik kamu mengenalnya?</p>
+      <div class="quiz">
+        <div class="quiz-question" data-q="1">Apa makanan favoritnya?</div>
+        <div class="quiz-options">
+          <button class="option" data-val="Nasi Goreng">A. Nasi Goreng</button>
+          <button class="option" data-val="Spaghetti">B. Spaghetti</button>
+          <button class="option" data-val="Sushi">C. Sushi</button>
+        </div>
+      </div>
+      <div class="quiz" id="quiz2">
+        <div class="quiz-question" data-q="2">Hobi yang ia senangi akhir-akhir ini?</div>
+        <div class="quiz-options">
+          <button class="option" data-val="Menyanyi">A. Menyanyi</button>
+          <button class="option" data-val="Memasak">B. Memasak</button>
+          <button class="option" data-val="Olahraga">C. Olahraga</button>
+        </div>
+      </div>
+      <button id="submitQuiz" class="secondary" style="margin-top:8px;">Lihat Hasil</button>
+      <div id="quizResult" class="result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with ❤️ oleh kamu. © <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
